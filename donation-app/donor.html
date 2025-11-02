@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Donation Center • Donor Page</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">Donation Center</h1>
+      <nav class="nav">
+        <a class="nav-link" href="./index.html">Available Items</a>
+        <a class="nav-link active" href="./donor.html" aria-current="page">Donor Page</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <h2>Donor Page</h2>
+      <p class="muted">See current inventory and add items you plan to donate. This page is static; your entries are stored locally in your browser.</p>
+    </section>
+<section class="panel">
+      <h3>Add a New Item</h3>
+      <form id="new-item-form" class="form-grid" autocomplete="off">
+        <div class="field">
+          <label for="new-name">Item Name</label>
+          <input id="new-name" type="text" placeholder="e.g., Baby Diapers" required />
+        </div>
+        <div class="field">
+          <label for="new-category">Category</label>
+          <input id="new-category" type="text" placeholder="e.g., Hygiene" required />
+        </div>
+        <div class="field">
+          <label for="new-desc">Description</label>
+          <input id="new-desc" type="text" placeholder="Short description (optional)" />
+        </div>
+        <div class="field">
+          <label for="new-qty">Initial Quantity
+            <span class="tooltip" tabindex="0" aria-label="Tooltip: enter the starting quantity for this new item.">ℹ
+              <span class="tooltip-text">Enter the starting quantity for this new item. Whole numbers only.</span>
+            </span>
+          </label>
+          <input id="new-qty" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g., 10" value="0" />
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn primary">Create Item</button>
+          <button type="reset" class="btn">Reset</button>
+        </div>
+      </form>
+      <p id="new-item-msg" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <h3>Suggest an Item to Donate</h3>
+      <form id="donate-form" class="form-grid" autocomplete="off">
+        <div class="field">
+          <label for="donate-item">Item</label>
+          <select id="donate-item" required></select>
+        </div>
+        <div class="field">
+          <label for="donate-qty">Quantity
+            <span class="tooltip" tabindex="0" aria-label="Tooltip: choose the number of units you plan to donate.">ℹ
+              <span class="tooltip-text">Choose the number of units you plan to donate. Whole numbers only.</span>
+            </span>
+          </label>
+          <input id="donate-qty" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g., 5" required />
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn primary">Add</button>
+          <button type="reset" class="btn">Reset</button>
+        </div>
+      </form>
+      <p id="donate-msg" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    
+    <section class="panel">
+      <div class="panel-head">
+        <h3>Current Inventory</h3>
+        <button id="reset-data" class="btn subtle" type="button">Reset demo data</button>
+      </div>
+      <div class="table-wrap">
+        <table class="table" id="inventory-table" aria-describedby="inventory-caption">
+          <caption id="inventory-caption" class="visually-hidden">List of items and quantities available</caption>
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col" class="num">Available</th>
+              <th scope="col">Category</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="inventory-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Edit Item Modal -->
+    <div id="edit-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal-backdrop" data-close="true"></div>
+      <div class="modal-card" role="document">
+        <div class="modal-head">
+          <h3>Edit Item</h3>
+          <button class="btn subtle" type="button" data-close="true">✕</button>
+        </div>
+        <form id="edit-form" class="form-grid" autocomplete="off">
+          <input type="hidden" id="edit-id" />
+          <div class="field">
+            <label for="edit-name">Item Name</label>
+            <input id="edit-name" type="text" required />
+          </div>
+          <div class="field">
+            <label for="edit-category">Category</label>
+            <input id="edit-category" type="text" required />
+          </div>
+          <div class="field">
+            <label for="edit-desc">Description</label>
+            <input id="edit-desc" type="text" />
+          </div>
+          <div class="field">
+            <label for="edit-qty">Available Quantity</label>
+            <input id="edit-qty" type="number" inputmode="numeric" min="0" step="1" required />
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn primary">Save</button>
+            <button type="button" class="btn" data-close="true">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© <span id="year"></span> Local Donation Center</small>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    window.initDonorPage && window.initDonorPage();
+  </script>
+
+</body>
+</html>

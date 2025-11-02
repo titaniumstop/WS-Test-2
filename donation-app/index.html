@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Donation Center • Available Items</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">Donation Center</h1>
+      <nav class="nav">
+        <a class="nav-link active" href="./index.html" aria-current="page">Available Items</a>
+        <a class="nav-link" href="./donor.html">Donor Page</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <h2>Available Donation Items</h2>
+      <p class="muted">Browse all items currently available. Use the search to quickly find a specific item.</p>
+    </section>
+
+    <section class="search-bar">
+      <label for="search" class="visually-hidden">Search items</label>
+      <input id="search" type="search" placeholder="Search items (e.g., rice, blankets)" autocomplete="off" />
+    </section>
+
+    <section id="items-list" class="grid"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© <span id="year"></span> Local Donation Center</small>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    window.initAvailablePage && window.initAvailablePage();
+  </script>
+</body>
+</html>
